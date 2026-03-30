@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1: Цитати</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+        }
+        
+        nav {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-react {
+            padding: 10px 20px;
+            background-color: #61dafb;
+            color: #282c34;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-react:hover {
+            background-color: #4fa8c7;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        #quoteDisplay {
+            min-height: 50px;
+            padding: 20px;
+            border-left: 5px solid #61dafb;
+            background: #f9f9f9;
+            font-style: italic;
+            font-size: 1.2em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <span>ПЗ №2: Рівень 1</span>
+        <a href="http://localhost:5173" target="_blank" class="btn-react">
+            Відкрити React →
+        </a>
+    </nav>
+
+    <div class="container">
+        <h2>Оберіть категорію цитати:</h2>
+        
+        <select id="categorySelect">
+            <option value="">-- Оберіть категорію --</option>
+        </select>
+     
+        <div id="quoteDisplay">Тут з'явиться ваша цитата...</div>
+    </div>
+
+    <script>
+        const select = document.getElementById('categorySelect');
+        const display = document.getElementById('quoteDisplay');
+        let quotesData = {};
+
+        // Завантаження JSON-файлу
+        fetch('quotes.json')
+            .then(response => {
+                if (!response.ok) throw new Error('Файл не знайдено');
+                return response.json();
+            })
+            .then(data => {
+                quotesData = data;
+                
+                // Заповнення select категоріями
+                Object.keys(quotesData).forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                    select.appendChild(option);
+                });
+            })
+            .catch(error => {
+                console.error('Помилка завантаження:', error);
+                display.textContent = "Помилка: Не вдалося завантажити файл quotes.json. Переконайтеся, що ви запустили Live Server.";
+            });
+
+        // Обробник вибору
+        select.addEventListener('change', function() {
+            const selectedCategory = this.value;
+            if (selectedCategory) {
+                display.textContent = `"${quotesData[selectedCategory]}"`;
+            } else {
+                display.textContent = "Тут з'явиться ваша цитата...";
+            }
+        });
+    </script>
+</body>
+</html>
